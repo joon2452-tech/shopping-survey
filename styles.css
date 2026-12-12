@@ -1,0 +1,91 @@
+/* APJML 본조사 설문 화면. 자극 화면은 iframe 안에서 패키지 shared.css를 그대로 쓴다.
+ * 응답자에게 보이는 글자 16px 이상, 누르는 곳 44px 이상(§0.3 B-2). */
+*{box-sizing:border-box}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  background:#F6F7F9;color:#1F2933;line-height:1.6;word-break:keep-all;overflow-wrap:break-word;
+  padding-top:6px;padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+[hidden]{display:none !important}
+#progress{position:fixed;top:0;left:0;right:0;height:6px;background:#DDE3EA;z-index:30}
+#progress-fill{height:100%;width:0;background:#4A6B8A;transition:width .2s}
+.page{max-width:760px;margin:0 auto;padding:24px 20px}
+.page p{margin:0 0 14px;font-size:16px}
+.card{background:#fff;border:1px solid #D5DCE4;border-radius:12px;padding:22px;margin-bottom:18px}
+.intro{font-size:17px;color:#26323F}
+.q{background:#fff;border:1px solid #D5DCE4;border-radius:12px;padding:20px 20px 18px;margin-bottom:16px;scroll-margin-top:90px}
+.q.need{border-color:#B42318;box-shadow:0 0 0 2px rgba(180,35,24,.15)}
+.q .qt{font-size:18px;font-weight:600;color:#1F2933;margin:0 0 12px}
+.q .anchor{font-size:16px;color:#4A5563;margin:-4px 0 12px}
+/* 7점 척도: PC는 한 줄 7칸, 좁은 화면은 세로 목록(보기 순서 그대로) */
+.likert{display:grid;grid-template-columns:repeat(7,minmax(44px,1fr));gap:6px;margin:0;padding:0;border:0}
+.likert label{position:relative;display:flex;align-items:center;justify-content:center;min-height:48px;min-width:44px;
+  border:1.5px solid #9FB1C6;border-radius:8px;background:#fff;font-size:18px;font-weight:600;cursor:pointer;user-select:none}
+.likert label.on{background:#2D4F73;border-color:#2D4F73;color:#fff}
+.opts{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;border:0}
+.opts label{position:relative;display:flex;align-items:center;min-height:48px;padding:10px 14px 10px 46px;
+  border:1.5px solid #9FB1C6;border-radius:8px;background:#fff;font-size:17px;cursor:pointer;user-select:none}
+.opts label::before{content:"";position:absolute;left:14px;top:50%;width:20px;height:20px;margin-top:-10px;border:2px solid #7F93AA;border-radius:50%;background:#fff}
+.opts label.on{border-color:#2D4F73;background:#EEF3F8}
+.opts label.on::before{border-color:#2D4F73;background:#2D4F73;box-shadow:inset 0 0 0 3px #fff}
+input.vh{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+label:focus-within{outline:3px solid #F0B429;outline-offset:2px}
+.age{display:flex;align-items:center;gap:10px;font-size:18px}
+.age input{font-size:18px;width:110px;min-height:48px;padding:8px 10px;border:1.5px solid #9FB1C6;border-radius:8px}
+.hint{font-size:16px;color:#4A5563}
+.err{color:#B42318;font-size:16px}
+/* 미끼 입력란: 화면 밖(사람에게 보이지 않음) */
+.hp{position:absolute !important;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+/* 설문 '다음' 버튼: 자극 속 구매 버튼(남색 사각)과 색·모양을 구별(청록 둥근 버튼, 회색 띠 안) */
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#ECEFF3;border-top:2px solid #C3CCD6;
+  padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.bar-inner{max-width:760px;margin:0 auto;display:flex;align-items:center;justify-content:flex-end;gap:12px}
+#bar-note{font-size:16px;color:#4A5563;flex:1}
+#bar-note.warn{color:#B42318}
+#next{min-height:52px;min-width:150px;padding:10px 32px;font-size:18px;font-weight:700;border:0;border-radius:26px;
+  background:#00695C;color:#fff;cursor:pointer;letter-spacing:.02em}
+#next:disabled{background:#A9B4BF;color:#fff;cursor:not-allowed}
+body.nobar #bar{display:none}
+body.nobar{padding-bottom:24px}
+/* 자극 페이지: 진행 표시줄 숨김, 다음 버튼은 자극 아래 흐름 안(첫 화면 기준 유지) */
+body.stim{padding-top:0;padding-bottom:0}
+body.stim #progress{display:none}
+body.stim .page{max-width:none;padding:0}
+body.stim #bar{position:static;padding:16px}
+#stim-frame{display:block;width:100%;border:0;min-height:300px;background:#F6F7F9}
+/* 다시 보기 버튼(측정 문항 페이지 위쪽 고정) */
+#rvbar{position:fixed;top:6px;left:0;right:0;z-index:25;background:rgba(255,255,255,.97);border-bottom:1px solid #D5DCE4}
+.rv-inner{max-width:760px;margin:0 auto;padding:8px 16px;display:flex;justify-content:flex-end}
+#rv-open{font-size:16px;font-weight:700;color:#0E2C4E;background:#EEF3F8;border:1.5px solid #7F9CC0;border-radius:8px;
+  padding:10px 16px;min-height:44px;cursor:pointer}
+body.rv{padding-top:70px}
+/* 다시 보기 화면: 같은 HTML을 같은 폭으로 전체 화면에(맨 위에서 시작) */
+#overlay{position:fixed;inset:0;z-index:50;background:#F6F7F9;display:flex;flex-direction:column}
+.ov-head{flex:0 0 auto;display:flex;justify-content:flex-end;padding:8px 12px;background:#0E2C4E}
+#rv-close{min-height:44px;font-size:16px;font-weight:700;border:0;border-radius:8px;background:#fff;color:#0E2C4E;padding:10px 16px;cursor:pointer}
+.ov-body{flex:1 1 auto;overflow:auto;-webkit-overflow-scrolling:touch}
+.ov-body iframe{display:block;width:100%;border:0}
+/* 전송 실패 예비 수단 */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:44px;padding:10px 20px;font-size:17px;font-weight:600;
+  border-radius:8px;border:1.5px solid #2D4F73;background:#fff;color:#2D4F73;cursor:pointer;text-decoration:none}
+.btn.primary{background:#2D4F73;color:#fff}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+.code{font-family:Consolas,monospace;font-size:22px;letter-spacing:2px;font-weight:700;color:#0E2C4E}
+textarea.result{width:100%;min-height:90px;font-size:16px;font-family:Consolas,monospace;padding:10px;border:1.5px solid #9FB1C6;border-radius:8px}
+.noscript{padding:20px;font-size:18px}
+/* 시험 모드 표시(본조사 모드에는 없음) */
+#testbadge{position:fixed;left:8px;bottom:8px;z-index:60;font-size:16px;font-weight:700;color:#fff;background:#B42318;
+  border-radius:6px;padding:4px 10px;opacity:.9}
+#testbadge a{color:#fff;margin-left:8px;font-weight:400}
+body.stim #testbadge{bottom:auto;top:8px;left:auto;right:8px}
+@media (max-width:640px){
+  .page{padding:16px 12px}
+  .q{padding:16px 12px 14px}
+  .card{padding:16px 14px}
+  .q .qt{font-size:17px}
+  .likert{display:flex;flex-direction:column;gap:8px}
+  .likert label{justify-content:flex-start;padding:10px 14px 10px 46px;font-size:17px}
+  .likert label::before{content:"";position:absolute;left:14px;top:50%;width:20px;height:20px;margin-top:-10px;border:2px solid #7F93AA;border-radius:50%;background:#fff}
+  .likert label.on{background:#EEF3F8;border-color:#2D4F73;color:#1F2933}
+  .likert label.on::before{border-color:#2D4F73;background:#2D4F73;box-shadow:inset 0 0 0 3px #fff}
+  #next{min-width:120px}
+}
