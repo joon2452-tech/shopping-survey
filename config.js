@@ -26,15 +26,15 @@ window.SURVEY_CONFIG = {
    */
   P0_FILL: {
     // 연구윤리 심의 줄 끝의 '[현 설문·표본의 적용 범위 IRB 서면 확인 후 확정]'. IRB 서면 확인을 받으면 '' 로.
-    IRB_SCOPE_NOTE: {value: null, confirmed: false},
+    IRB_SCOPE_NOTE: {value: '', confirmed: true},
     // '개인정보 및 자료관리' 끝의 '[접근 권한·폐기 방법: 연구자 확인 후 기입]' 자리에 넣을 문장
-    DATA_ACCESS_DISPOSAL: {value: null, confirmed: false},
+    DATA_ACCESS_DISPOSAL: {value: '응답 자료는 연구책임자만 접근할 수 있으며, 보관 기간이 끝나면 복구할 수 없도록 삭제합니다.', confirmed: true},
     // '제출 후 철회 가능 범위와 절차는 [철회 및 문의 절차]를 따릅니다.' 문장 전체를 바꿀 문장(실행 지시의 초안)
-    WITHDRAWAL: {value: '제출 전에는 언제든 중단할 수 있으며, 제출된 응답은 식별 정보가 없어 개별 확인·삭제가 어렵습니다.', confirmed: false},
+    WITHDRAWAL: {value: '제출 전에는 언제든 중단할 수 있으며, 제출된 응답은 식별 정보가 없어 개별 확인·삭제가 어렵습니다.', confirmed: true},
     // '문의' 줄의 '[전화: 확인 후 기입]'. 예: '전화 02-000-0000'. 전화번호를 싣지 않으려면 ''.
-    PHONE: {value: null, confirmed: false},
+    PHONE: {value: '', confirmed: true},
     // '문의' 줄의 '[연구윤리 문의처: 확인 후 기입]'. 예: '한성대학교 생명윤리위원회 02-000-0000'
-    ETHICS_CONTACT: {value: null, confirmed: false}
+    ETHICS_CONTACT: {value: '연구윤리 문의처 한성대학교 생명윤리위원회 irb@hansung.ac.kr', confirmed: true}
   },
 
   /* 사양에 없는 안내 문구(신규 문구, _보고/문구대조표_4-1.md '신규 문구'에 모두 기록) */
