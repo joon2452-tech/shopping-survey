@@ -1,4 +1,4 @@
-/* APJML 본조사 설문 (FieldSpec R1.7 Part I) - 자체 배포판
+/* APJML 본조사 설문 (FieldSpec R1.8 Part I) - 자체 배포판
  * 응답자 문구는 survey_text.js(FieldSpec docx에서 자동 추출)에서만 가져온다.
  * 사양에 없는 안내 문구는 config.js 의 UI_TEXT 한 곳에만 있다.
  * 조건 이름은 이 파일에 없다: 서버가 자극 파일(중립 이름)과 블록 순서만 알려 준다.
@@ -103,8 +103,6 @@
       unresolved: ' [연구자 입력: 접근 권한·폐기 방법]', fmt: function (v) { return v ? ' ' + v : ''; }},
     {key: 'WITHDRAWAL', tag: 'w', find: '제출 후 철회 가능 범위와 절차는 [철회 및 문의 절차]를 따릅니다.',
       unresolved: '[연구자 입력: 철회 가능 범위와 절차]', fmt: function (v) { return v; }},
-    {key: 'PHONE', tag: 'a', find: ' · [전화: 확인 후 기입]', unresolved: ' · [연구자 입력: 전화]',
-      fmt: function (v) { return v ? ' · ' + v : ''; }},
     {key: 'ETHICS_CONTACT', tag: 'a', find: ' · [연구윤리 문의처: 확인 후 기입]', unresolved: ' · [연구자 입력: 연구윤리 문의처]',
       fmt: function (v) { return v ? ' · ' + v : ''; }}
   ];
@@ -623,6 +621,7 @@
     var started = state.started_at;
     v = {
       response_id: state.token, mode: MODE, client_version: CFG.VERSION || '',
+      fieldspec_version: CFG.FIELDSPEC_VERSION || '', stimulus_version: CFG.STIMULUS_VERSION || '',
       arm: state.assign ? state.assign.arm : '', order_id: state.assign ? state.assign.order : '', p0_text_hash: state.p0_hash || '',
       started_at: new Date(started).toISOString(), finished_at: new Date(fin).toISOString(), tz_offset_min: e.tz,
       duration_total_sec: secs(started, fin),
