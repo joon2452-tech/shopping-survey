@@ -674,7 +674,8 @@
   function testBadge() {
     var b = el('div', {id: 'testbadge', 'data-ui': 'test_badge'}, ['TEST']);
     var a = el('a', {href: '#', text: '새로 시작', 'data-ui': 'test_badge'});
-    a.addEventListener('click', function (ev) { ev.preventDefault(); clearStore(); location.reload(); });
+    // 새로 시작: 상태를 지운 뒤 beforeunload의 save()가 다시 쓰지 않도록 state를 비운다(save는 state가 없으면 쓰지 않음)
+    a.addEventListener('click', function (ev) { ev.preventDefault(); state = null; clearStore(); location.reload(); });
     b.appendChild(a);
     document.body.appendChild(b);
   }
