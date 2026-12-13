@@ -294,8 +294,30 @@
     box.appendChild(item.id === 'AGE' ? ageInput(item) : choiceGroup(item));
     return box;
   }
+  /* 연구자 요청(2026-12-13): 문구는 그대로 두고 색·굵기만 바꾼다. 문장이 원문에 없으면 강조 없이 원문만 보인다. */
+  var EMPH = {
+    P3: [
+      ['질문에 답하는 동안 화면 위쪽의 [추천 화면 다시 보기] 버튼을 누르면 방금 본 화면을 언제든 다시 확인할 수 있습니다.', 'em-blue'],
+      ['질문 중에는 방금 본 화면에 관련 내용이 없었던 것도 있을 수 있습니다. 그런 경우에도 화면을 보고 느낀 그대로 답해 주십시오.', 'em-red']
+    ]
+  };
+  function emphKids(code, t) {
+    var parts = [t];
+    (EMPH[code] || []).forEach(function (m) {
+      var out = [];
+      parts.forEach(function (p) {
+        if (typeof p !== 'string' || p.indexOf(m[0]) < 0) { out.push(p); return; }
+        var k = p.indexOf(m[0]);
+        if (k > 0) out.push(p.substring(0, k));
+        out.push(el('strong', {'class': m[1]}, [m[0]]));
+        if (k + m[0].length < p.length) out.push(p.substring(k + m[0].length));
+      });
+      parts = out;
+    });
+    return parts;
+  }
   function introParas(code) {
-    return SEC[code].intro.map(function (t, i) { return el('p', {'class': 'intro', 'data-k': 'sec:' + code + ':intro:' + i, text: t}); });
+    return SEC[code].intro.map(function (t, i) { return el('p', {'class': 'intro', 'data-k': 'sec:' + code + ':intro:' + i}, emphKids(code, t)); });
   }
   function seqAdd(ids) { ids.forEach(function (id) { if (state.seq.indexOf(id) < 0) state.seq.push(id); }); }
   function validateIds(ids) {
