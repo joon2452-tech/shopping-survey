@@ -12,6 +12,8 @@ body{margin:0;font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',s
 .page p{margin:0 0 14px;font-size:16px}
 .card{background:#fff;border:1px solid #D5DCE4;border-radius:12px;padding:22px;margin-bottom:18px}
 .intro{font-size:17px;color:#26323F}
+.intro .em-blue{color:#1A56DB;font-weight:700}
+.intro .em-red{color:#C81E1E;font-weight:700}
 .q{background:#fff;border:1px solid #D5DCE4;border-radius:12px;padding:20px 20px 18px;margin-bottom:16px;scroll-margin-top:90px}
 .q.need{border-color:#B42318;box-shadow:0 0 0 2px rgba(180,35,24,.15)}
 .q .qt{font-size:18px;font-weight:600;color:#1F2933;margin:0 0 12px}
