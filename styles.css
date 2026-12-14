@@ -12,8 +12,8 @@ body{margin:0;font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',s
 .page p{margin:0 0 14px;font-size:16px}
 .card{background:#fff;border:1px solid #D5DCE4;border-radius:12px;padding:22px;margin-bottom:18px}
 .intro{font-size:17px;color:#26323F}
-.intro .em-blue{color:#1A56DB;font-weight:700}
-.intro .em-red{color:#C81E1E;font-weight:700}
+/* 안내문 강조: 색·굵기는 FieldSpec docx 글자 서식에서 읽어 app.js가 style로 넣는다(P3: #1565C0·#C62828, 굵게). 글자 크기는 안내문과 같음 */
+.intro .em{font-size:inherit}
 .q{background:#fff;border:1px solid #D5DCE4;border-radius:12px;padding:20px 20px 18px;margin-bottom:16px;scroll-margin-top:90px}
 .q.need{border-color:#B42318;box-shadow:0 0 0 2px rgba(180,35,24,.15)}
 .q .qt{font-size:18px;font-weight:600;color:#1F2933;margin:0 0 12px}
@@ -54,16 +54,17 @@ body.stim #progress{display:none}
 body.stim .page{max-width:none;padding:0}
 body.stim #bar{position:static;padding:16px}
 #stim-frame{display:block;width:100%;border:0;min-height:300px;background:#F6F7F9}
-/* 다시 보기 버튼(측정 문항 페이지 위쪽 고정) */
+/* 다시 보기 버튼(§0.3 B-7, R1.10): 측정 문항 페이지 화면 위쪽 오른쪽 고정. 파란 글자 굵게(700)·2px 파란 실선·흰 바탕,
+ * 높이 44px 이상·글자 16px 이상, 키보드 초점 표시 유지. 진행 표시줄(위 6px) 아래 띠 안에 있어 겹치지 않는다. */
 #rvbar{position:fixed;top:6px;left:0;right:0;z-index:25;background:rgba(255,255,255,.97);border-bottom:1px solid #D5DCE4}
-.rv-inner{max-width:760px;margin:0 auto;padding:8px 16px;display:flex;justify-content:flex-end}
-#rv-open{font-size:16px;font-weight:700;color:#0E2C4E;background:#EEF3F8;border:1.5px solid #7F9CC0;border-radius:8px;
-  padding:10px 16px;min-height:44px;cursor:pointer}
+.rv-inner{padding:8px 16px;display:flex;justify-content:flex-end;align-items:center}
+#rv-open,#rv-close{font-size:16px;font-weight:700;color:#1565C0;background:#fff;border:2px solid #1565C0;border-radius:8px;
+  padding:10px 16px;min-height:44px;line-height:1.3;cursor:pointer}
+#rv-open:focus-visible,#rv-close:focus-visible{outline:3px solid #F0B429;outline-offset:2px}
 body.rv{padding-top:70px}
-/* 다시 보기 화면: 같은 HTML을 같은 폭으로 전체 화면에(맨 위에서 시작) */
+/* 다시 보기 화면: 같은 HTML을 같은 폭으로 전체 화면에(맨 위에서 시작). '설문으로 돌아가기'(R1.11)는 다시 보기 버튼과 같은 자리·같은 표시 */
 #overlay{position:fixed;inset:0;z-index:50;background:#F6F7F9;display:flex;flex-direction:column}
-.ov-head{flex:0 0 auto;display:flex;justify-content:flex-end;padding:8px 12px;background:#0E2C4E}
-#rv-close{min-height:44px;font-size:16px;font-weight:700;border:0;border-radius:8px;background:#fff;color:#0E2C4E;padding:10px 16px;cursor:pointer}
+.ov-head{flex:0 0 auto;display:flex;justify-content:flex-end;align-items:center;padding:14px 16px 8px;background:#fff;border-bottom:1px solid #D5DCE4}
 .ov-body{flex:1 1 auto;overflow:auto;-webkit-overflow-scrolling:touch}
 .ov-body iframe{display:block;width:100%;border:0}
 /* 전송 실패 예비 수단 */
@@ -74,11 +75,17 @@ body.rv{padding-top:70px}
 .code{font-family:Consolas,monospace;font-size:22px;letter-spacing:2px;font-weight:700;color:#0E2C4E}
 textarea.result{width:100%;min-height:90px;font-size:16px;font-family:Consolas,monospace;padding:10px;border:1.5px solid #9FB1C6;border-radius:8px}
 .noscript{padding:20px;font-size:18px}
-/* 시험 모드 표시(본조사 모드에는 없음) */
-#testbadge{position:fixed;left:8px;bottom:8px;z-index:60;font-size:16px;font-weight:700;color:#fff;background:#B42318;
-  border-radius:6px;padding:4px 10px;opacity:.9}
+/* 시험 모드 표시(본조사 모드에는 없음): 아래 회색 띠의 왼쪽 끝(흐름 안). 자극 페이지에서는 띠가 자극 아래에 있으므로
+ * 자극·스토어 바·다시 보기 버튼을 가리지 않고, 다시 보기 화면(z-index 50)이 열리면 그 아래에 가려진다. */
+#testbadge{flex:0 0 auto;font-size:16px;font-weight:700;color:#fff;background:#B42318;border-radius:6px;padding:4px 10px;line-height:1.5}
 #testbadge a{color:#fff;margin-left:8px;font-weight:400}
-body.stim #testbadge{bottom:auto;top:8px;left:auto;right:8px}
+/* 띠가 없는 종료·안내 화면에서는 왼쪽 아래 고정(이 화면에는 자극·다시 보기 버튼이 없음) */
+body > #testbadge{position:fixed;left:8px;bottom:8px;z-index:22}
+/* 넓은 화면: 띠 안에서 화면 왼쪽 끝(가운데 760px 칸 밖)에 둔다. 자극 페이지의 띠는 흐름 안(relative = static과 같은 자리) */
+@media (min-width:1100px){
+  body.stim #bar{position:relative}
+  #bar #testbadge{position:absolute;left:8px;top:50%;transform:translateY(-50%)}
+}
 @media (max-width:640px){
   .page{padding:16px 12px}
   .q{padding:16px 12px 14px}
@@ -90,4 +97,6 @@ body.stim #testbadge{bottom:auto;top:8px;left:auto;right:8px}
   .likert label.on{background:#EEF3F8;border-color:#2D4F73;color:#1F2933}
   .likert label.on::before{border-color:#2D4F73;background:#2D4F73;box-shadow:inset 0 0 0 3px #fff}
   #next{min-width:120px}
+  #rv-open,#rv-close{padding:10px 12px}
+  .bar-inner{flex-wrap:wrap;gap:8px 12px}
 }
