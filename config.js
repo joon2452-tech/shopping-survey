@@ -2,13 +2,14 @@
  * 이 파일은 공개 저장소에 올라갑니다. 비밀값(현황 비밀값 등)은 여기에 넣지 마십시오.
  */
 window.SURVEY_CONFIG = {
-  VERSION: 'main-R1.8-v12.8-20261213',
+  VERSION: 'main-R1.12-v13.3-20261214',
   // 모든 응답의 맨 끝 열에 저장되는 판 정보(빌드가 확인함. 손대지 마십시오)
-  FIELDSPEC_VERSION: 'R1.8',
-  STIMULUS_VERSION: 'v12.8-R1.7',
+  FIELDSPEC_VERSION: 'R1.12',
+  STIMULUS_VERSION: 'v13.3-R1.12',
 
   // Apps Script 웹 앱 URL(…/exec). 비어 있으면 본조사 모드는 '준비 중' 안내만 보입니다.
-  ENDPOINT_URL: 'https://script.google.com/macros/s/AKfycbyk6C6-bpxBy0XSFE9QiX6RJM0YVCKt8Vf3OQkeFsUarE3bBuQy2UnoKwftvPf5FFXc_g/exec',
+  // N=300(R1.12)용 새 시트에 붙인 새 웹 앱 URL을 넣습니다. 옛 N=500(R1.8) 웹 앱 URL을 다시 쓰지 마십시오.
+  ENDPOINT_URL: 'https://script.google.com/macros/s/AKfycbxdFRijjsCGrjIO5--Q3Aq1ruBQVoutu7shu85zHCxqbJjzEp4nfmVm5yB9AyJS-pdp/exec',
 
   CONTACT_EMAIL: 'joon2452@hansung.kr',
 
@@ -23,21 +24,22 @@ window.SURVEY_CONFIG = {
   // 허용 기기(§0.3 B-2: QA 결과를 보고 연구자가 확정). 'pc','tablet','mobile' 중에서 고릅니다.
   ALLOWED_DEVICES: ['pc', 'tablet', 'mobile'],
 
-  /* P0 자리표시(FieldSpec R1.8 P0의 대괄호 항목). value가 null이면 화면에 '[연구자 입력: …]'이 보입니다.
+  /* P0 자리표시(FieldSpec R1.12 P0의 대괄호 항목 4곳). value가 null이면 화면에 '[연구자 입력: …]'이 보입니다.
    * confirmed가 모두 true가 되기 전에는 본조사 모드(링크 공개용)가 '준비 중' 안내만 보여 줍니다(시험 모드는 그대로 열림).
    *  - value: ''(빈 문자열)이면 그 대괄호 부분을 지웁니다.
+   * v13.3 참고 문서(FieldSpec R1.12·변경대장·원고)에는 아래 값이 아직 없습니다(변경대장 v13.3 '기존 남은 일').
+   * 이전 N=500 구현(R1.8)에서 연구자가 정했던 값은 _보고/00_작업보고.md '연구자 할 일'에 후보로 적었습니다.
    */
   P0_FILL: {
-    // 연구윤리 심의 줄 끝의 '[현 설문·표본의 적용 범위 IRB 서면 확인 후 확정]'. IRB 서면 확인을 받으면 '' 로.
-    // R1.7 때 연구자 결정은 '지움'. R1.8 문구 변경이 심의면제 범위에 맞는지 IRB 확인이 끝나면 confirmed: true 로 바꿉니다.
-    IRB_SCOPE_NOTE: {value: '', confirmed: true},   // 2026-12-13 연구자: R1.8 문구 변경 IRB 확인 완료
+    // 연구윤리 심의 줄 끝의 '[현 설문·표본의 적용 범위 IRB 서면 확인 후 확정]'.
+    // N=300·R1.12 적용 범위에 대한 IRB 서면 확인을 받으면 value: '' (대괄호 지움), confirmed: true 로 바꿉니다.
+    IRB_SCOPE_NOTE: {value: null, confirmed: false},
     // '개인정보 및 자료관리' 끝의 '[접근 권한·폐기 방법: 연구자 확인 후 기입]' 자리에 넣을 문장
-    DATA_ACCESS_DISPOSAL: {value: '응답 자료는 연구책임자만 접근할 수 있으며, 보관 기간이 끝나면 복구할 수 없도록 삭제합니다.', confirmed: true},
-    // '제출 후 철회 가능 범위와 절차는 [철회 및 문의 절차]를 따릅니다.' 문장 전체를 바꿀 문장(실행 지시의 초안)
-    WITHDRAWAL: {value: '제출 전에는 언제든 중단할 수 있으며, 제출된 응답은 식별 정보가 없어 개별 확인·삭제가 어렵습니다.', confirmed: true},
-    // (R1.8 P0에는 전화 자리표시가 없습니다)
-    // '문의' 줄의 '[연구윤리 문의처: 확인 후 기입]'. 예: '한성대학교 생명윤리위원회 02-000-0000'
-    ETHICS_CONTACT: {value: '연구윤리 문의처 한성대학교 생명윤리위원회 irb@hansung.ac.kr', confirmed: true}
+    DATA_ACCESS_DISPOSAL: {value: null, confirmed: false},
+    // '제출 후 철회 가능 범위와 절차는 [철회 및 문의 절차]를 따릅니다.' 문장 전체를 바꿀 문장(실행 프롬프트 3-3의 초안. 연구자 확인 필요)
+    WITHDRAWAL: {value: '제출 전에는 언제든 중단할 수 있으며, 제출된 응답은 식별 정보가 없어 개별 확인·삭제가 어렵습니다.', confirmed: false},
+    // '문의' 줄의 '[연구윤리 문의처: 확인 후 기입]' 자리(앞의 ' · ' 는 자동). 전화 자리표시는 R1.12 P0에 없습니다.
+    ETHICS_CONTACT: {value: null, confirmed: false}
   },
 
   /* 사양에 없는 안내 문구(신규 문구, _보고/문구대조표_4-1.md '신규 문구'에 모두 기록) */
