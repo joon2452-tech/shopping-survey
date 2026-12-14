@@ -1,4 +1,4 @@
-/* APJML 본조사 설문 (FieldSpec R1.8 Part I) - 자체 배포판
+/* APJML 본조사 설문 N=300 (FieldSpec R1.12 Part I, 자극 패키지 v13.3) - 자체 배포판
  * 응답자 문구는 survey_text.js(FieldSpec docx에서 자동 추출)에서만 가져온다.
  * 사양에 없는 안내 문구는 config.js 의 UI_TEXT 한 곳에만 있다.
  * 조건 이름은 이 파일에 없다: 서버가 자극 파일(중립 이름)과 블록 순서만 알려 준다.
@@ -13,7 +13,7 @@
   var REVIEW_PAGES = window.SURVEY_REVIEW_PAGES || [];
   var QS = new URLSearchParams(location.search);
   var MODE = QS.get('mode') === 'test' ? 'test' : 'live';
-  var STORE = 'apjml_main_r17_' + MODE;
+  var STORE = 'apjml_main_n300_r112_' + MODE;   // 옛 N=500(R1.8) 저장값과 섞이지 않게 새 이름
   var MIN_MS = Number(CFG.MIN_EXPOSURE_MS) || 25000;
   var ORDERS = T.block_orders;
   var MAIN_PAGES = 15;   // P0 P1 P2 STIM 6블록 PI WTP DIAG P4 P5 (모든 조건 같음)
@@ -199,6 +199,7 @@
     if (s.kind === 'stim') cls.push('stim');
     if (s.kind === 'end' || s.kind === 'stop') cls.push('nobar');
     document.body.className = cls.join(' ');
+    placeBadge(s.kind === 'end' || s.kind === 'stop');
     nextBtn.textContent = s.last ? UI.submit : UI.next;
     nextBtn.setAttribute('data-ui', s.last ? 'submit' : 'next');
   }
@@ -294,30 +295,19 @@
     box.appendChild(item.id === 'AGE' ? ageInput(item) : choiceGroup(item));
     return box;
   }
-  /* 연구자 요청(2026-12-13): 문구는 그대로 두고 색·굵기만 바꾼다. 문장이 원문에 없으면 강조 없이 원문만 보인다. */
-  var EMPH = {
-    P3: [
-      ['질문에 답하는 동안 화면 위쪽의 [추천 화면 다시 보기] 버튼을 누르면 방금 본 화면을 언제든 다시 확인할 수 있습니다.', 'em-blue'],
-      ['질문 중에는 방금 본 화면에 관련 내용이 없었던 것도 있을 수 있습니다. 그런 경우에도 화면을 보고 느낀 그대로 답해 주십시오.', 'em-red']
-    ]
-  };
-  function emphKids(code, t) {
-    var parts = [t];
-    (EMPH[code] || []).forEach(function (m) {
-      var out = [];
-      parts.forEach(function (p) {
-        if (typeof p !== 'string' || p.indexOf(m[0]) < 0) { out.push(p); return; }
-        var k = p.indexOf(m[0]);
-        if (k > 0) out.push(p.substring(0, k));
-        out.push(el('strong', {'class': m[1]}, [m[0]]));
-        if (k + m[0].length < p.length) out.push(p.substring(k + m[0].length));
-      });
-      parts = out;
+  /* 안내문 강조(R1.10 P3: 파란 굵은 문장·빨간 굵은 두 문장)는 손으로 적지 않고 FieldSpec docx의 글자 서식(run의 색·굵기)을
+   * extract_text.py가 읽어 둔 intro_fmt 그대로 표시한다. 조각을 이어 붙인 글이 원문과 다르면 강조 없이 원문만 보인다. */
+  function emphKids(code, t, i) {
+    var fmt = (SEC[code].intro_fmt || {})[String(i)];
+    if (!fmt || fmt.map(function (r) { return r[0]; }).join('') !== t) return [t];
+    return fmt.map(function (r) {
+      if (!r[1] && !r[2]) return r[0];
+      var st = (r[1] ? 'color:#' + r[1] + ';' : '') + (r[2] ? 'font-weight:700;' : '');
+      return el('strong', {'class': 'em', 'data-color': r[1] ? '#' + r[1] : '', style: st}, [r[0]]);
     });
-    return parts;
   }
   function introParas(code) {
-    return SEC[code].intro.map(function (t, i) { return el('p', {'class': 'intro', 'data-k': 'sec:' + code + ':intro:' + i}, emphKids(code, t)); });
+    return SEC[code].intro.map(function (t, i) { return el('p', {'class': 'intro', 'data-k': 'sec:' + code + ':intro:' + i}, emphKids(code, t, i)); });
   }
   function seqAdd(ids) { ids.forEach(function (id) { if (state.seq.indexOf(id) < 0) state.seq.push(id); }); }
   function validateIds(ids) {
@@ -529,6 +519,9 @@
     });
     body.appendChild(f);
     body.scrollTop = 0;
+    // 스크롤 잠금으로 바깥 스크롤바가 사라져도 '설문으로 돌아가기'가 '다시 보기' 버튼과 같은 자리에 오게 스크롤바 폭만큼 띄운다
+    var sbw = Math.max(0, window.innerWidth - document.documentElement.clientWidth);
+    overlay.querySelector('.ov-head').style.paddingRight = (16 + sbw) + 'px';
     overlay.hidden = false;
     document.documentElement.style.overflow = 'hidden';
     openRec = {p: s.id, o: now(), c: null};
@@ -698,7 +691,16 @@
     // 새로 시작: 상태를 지운 뒤 beforeunload의 save()가 다시 쓰지 않도록 state를 비운다(save는 state가 없으면 쓰지 않음)
     a.addEventListener('click', function (ev) { ev.preventDefault(); state = null; clearStore(); location.reload(); });
     b.appendChild(a);
-    document.body.appendChild(b);
+    testBadgeEl = b;
+    placeBadge(document.body.classList.contains('nobar'));
+  }
+  /* TEST 표시 자리: 아래 띠 왼쪽 끝(흐름 안). 띠가 없는 종료·안내 화면에서만 body에 두어 왼쪽 아래 고정(styles.css) */
+  var testBadgeEl = null;
+  function placeBadge(nobar) {
+    if (!testBadgeEl) return;
+    var inner = document.querySelector('#bar .bar-inner');
+    if (!nobar && inner) { if (testBadgeEl.parentNode !== inner) inner.insertBefore(testBadgeEl, inner.firstChild); }
+    else if (testBadgeEl.parentNode !== document.body) document.body.appendChild(testBadgeEl);
   }
   function bindGlobal() {
     try {
