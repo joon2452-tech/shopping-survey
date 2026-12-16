@@ -33,13 +33,14 @@ window.SURVEY_CONFIG = {
   P0_FILL: {
     // 연구윤리 심의 줄 끝의 '[현 설문·표본의 적용 범위 IRB 서면 확인 후 확정]'.
     // N=300·R1.12 적용 범위에 대한 IRB 서면 확인을 받으면 value: '' (대괄호 지움), confirmed: true 로 바꿉니다.
-    IRB_SCOPE_NOTE: {value: null, confirmed: false},
+    // 2026-12-15 연구자 지시: 대괄호 삭제(심의면제 결정번호 70094841-202608-HR-001-01 문장은 원문 그대로 유지)
+    IRB_SCOPE_NOTE: {value: '', confirmed: true},
     // '개인정보 및 자료관리' 끝의 '[접근 권한·폐기 방법: 연구자 확인 후 기입]' 자리에 넣을 문장
-    DATA_ACCESS_DISPOSAL: {value: null, confirmed: false},
+    DATA_ACCESS_DISPOSAL: {value: '', confirmed: true},   // 2026-12-15 연구자 지시: 삭제
     // '제출 후 철회 가능 범위와 절차는 [철회 및 문의 절차]를 따릅니다.' 문장 전체를 바꿀 문장(실행 프롬프트 3-3의 초안. 연구자 확인 필요)
-    WITHDRAWAL: {value: '제출 전에는 언제든 중단할 수 있으며, 제출된 응답은 식별 정보가 없어 개별 확인·삭제가 어렵습니다.', confirmed: false},
+    WITHDRAWAL: {value: '제출 전에는 언제든 중단할 수 있으며, 제출된 응답은 식별 정보가 없어 개별 확인·삭제가 어렵습니다.', confirmed: true},   // 2026-12-15 연구자가 화면 캡처로 확인
     // '문의' 줄의 '[연구윤리 문의처: 확인 후 기입]' 자리(앞의 ' · ' 는 자동). 전화 자리표시는 R1.12 P0에 없습니다.
-    ETHICS_CONTACT: {value: null, confirmed: false}
+    ETHICS_CONTACT: {value: '', confirmed: true}   // 2026-12-15 연구자 지시: 삭제
   },
 
   /* 사양에 없는 안내 문구(신규 문구, _보고/문구대조표_4-1.md '신규 문구'에 모두 기록) */
